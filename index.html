@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101314">
+  <title>上赛 · 观赛视角</title>
+</head>
+<body>
+<main class="workspace">
+  <section class="viewer" aria-label="三维赛车场">
+    <div id="scene"></div>
+    <header class="brand"><b>上赛</b><div><strong>上海国际赛车场</strong><p class="author-credit">作者：小红书 埃内斯托</p></div></header>
+    <div class="view-status">
+      <strong id="view-name" hidden></strong>
+      <span id="asset-status" role="status"></span>
+      <span id="hint">拖动旋转 · 滚动缩放</span>
+    </div>
+    <div class="map-controls">
+      <div class="tools" aria-label="赛道工具">
+        <button id="free-view" type="button" aria-pressed="false">自由移动</button>
+        <button id="flight" type="button">飞行圈</button>
+        <button id="race-toggle" type="button">暂停赛车</button>
+        <button id="overview" type="button">返回全场</button>
+        <button id="reset" type="button">重置视角</button>
+      </div>
+      <div id="seat-move" class="motion-tools" aria-label="看台平移" hidden>
+        <button type="button" data-shift="-1">← 左移</button><button type="button" data-shift="1">右移 →</button>
+      </div>
+      <div id="free-move" class="motion-tools" aria-label="自由移动方向" hidden>
+        <button type="button" data-move="w">前进</button><button type="button" data-move="s">后退</button>
+        <button type="button" data-move="a">左移</button><button type="button" data-move="d">右移</button>
+        <button type="button" data-move="e">升高</button><button type="button" data-move="q">降低</button>
+      </div>
+    </div>
+    <aside class="seat-panel" aria-label="观赛位置">
+      <div class="panel-bar">
+        <h1>观赛位置</h1>
+        <button id="panel-toggle" type="button" aria-expanded="false" aria-controls="panel-content">选票与价格</button>
+      </div>
+      <div id="stands" class="stands" aria-label="看台快捷入口"></div>
+      <div id="quick-rows" class="quick-rows" role="group" aria-label="排段快捷菜单" hidden></div>
+      <div id="panel-content" hidden>
+        <section aria-labelledby="price-title">
+          <h2 id="price-title">选票与价格</h2>
+          <p class="note">2026 中国大奖赛标准票参考价 · 人民币</p>
+          <p class="note">非官方观赛模拟 · 赛道模型由 Dave Love 制作（CC Attribution），已调整场景和横幅并压缩。<a href="https://sketchfab.com/3d-models/shanghai-international-circuit-2018-layout-4d3365f4de6442a5ae56e8807c518c4f" target="_blank" rel="noopener noreferrer">原始模型</a></p>
+          <label class="price-label" for="price-period">票种</label>
+          <select id="price-period">
+            <option value="weekend">三日票</option>
+            <option value="friday">周五票</option>
+            <option value="saturday">周六票</option>
+            <option value="sunday">周日票</option>
+          </select>
+          <div id="ticket-prices" class="ticket-prices"></div>
+          <p class="note"><a href="https://www.shanghai-virtual-circuit.app/guide/" target="_blank" rel="noopener noreferrer">示例导览</a> · <a href="https://www.shanghai.gov.cn/nw17239/20251209/b2b6c8cdfe014ce181304a4459664eb8.html" target="_blank" rel="noopener noreferrer">2026 官方票务公告</a> · <a href="https://tw.trip.com/guide/events/F1%20%E4%B8%8A%E6%B5%B7.html" target="_blank" rel="noopener noreferrer">票价对照</a></p>
+        </section>
+      </div>
+    </aside>
+  </section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
