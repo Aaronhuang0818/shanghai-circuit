@@ -1,0 +1,4 @@
+Shanghai International Circuit 2018 Layout by Dave Love
+Source: https://sketchfab.com/3d-models/shanghai-international-circuit-2018-layout-4d3365f4de6442a5ae56e8807c518c4f
+License: Creative Commons Attribution (CC BY)
+Modifications: Meshopt compression, selective scene geometry hidden in the viewer, and replacement banner textures.
