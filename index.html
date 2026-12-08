@@ -8,12 +8,22 @@
 </head>
 <body>
 <main class="workspace">
-  <section class="viewer" aria-label="三维赛车场">
+  <section id="loading-screen" class="loading-screen" aria-labelledby="loading-title">
+    <div class="loading-card">
+      <span class="loading-mark">上赛</span>
+      <h1 id="loading-title">上海国际赛车场</h1>
+      <p id="asset-status" role="status">正在加载 3D 赛场</p>
+      <progress id="asset-progress" max="100" aria-label="场馆模型加载进度"></progress>
+      <span id="asset-percent" aria-hidden="true"></span>
+      <button id="asset-retry" type="button" hidden>重新加载</button>
+    </div>
+    <noscript>请启用 JavaScript 后重新打开页面。</noscript>
+  </section>
+  <section class="viewer" aria-label="三维赛车场" inert>
     <div id="scene"></div>
     <header class="brand"><b>上赛</b><div><strong>上海国际赛车场</strong><p class="author-credit">作者：小红书 埃内斯托</p></div></header>
     <div class="view-status">
       <strong id="view-name" hidden></strong>
-      <span id="asset-status" role="status"></span>
       <span id="hint">拖动旋转 · 滚动缩放</span>
     </div>
     <div class="map-controls">

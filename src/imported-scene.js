@@ -81,6 +81,20 @@ function isMainStraightOrPitLane(x, y) {
   return x > -375 && x < 180 && acrossStraight > 315 && acrossStraight < 375;
 }
 
+function isSpectatorFence(x, y) {
+  const acrossStraight = y + .2375 * x;
+  return (
+    (x > -285 && x < 155 && acrossStraight > 360 && acrossStraight < 374) || // A
+    (x > -590 && x < -515 && y > 245 && y < 498) || // B
+    (x > -645 && x < -555 && y > -145 && y < 40) || // C
+    (x > -325 && x < -250 && y > -555 && y < -387) || // E
+    (x > 255 && x < 317 && y > 15 && y < 135) || // F
+    (x > 515 && x < 630 && y > 391 && y < 516) || // H
+    (x > 550 && x < 640 && y > 565 && y < 645) || // J
+    (x > 397 && x < 520 && y > 395 && y < 512) // K
+  );
+}
+
 function removeLocalTriangles(mesh, shouldRemove) {
   const geometry = mesh.geometry;
   const positions = geometry.getAttribute('position');
@@ -161,7 +175,7 @@ function replaceStartFinishBanner(mesh, material) {
 
 export async function loadCircuitAsset(onProgress) {
   const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(
-    import.meta.env.BASE_URL + 'models/shanghai-2018.glb', onProgress
+    import.meta.env.BASE_URL + 'models/shanghai-2018.glb?v=2', onProgress
   );
   const bannerMaterial = authorBannerMaterial();
   gltf.scene.traverse(object => {
@@ -176,9 +190,10 @@ export async function loadCircuitAsset(onProgress) {
       removeLocalTriangles(object, (x,y) => x < -570 && y > -195 && y < 90);
     } else if (material === 'Blok_DIST' || material === 'wall8') {
       removeLocalTriangles(object, isMainStraightOrPitLane);
-    } else if (material === 'Recinto') {
-      // Remove only the opaque fence segment in front of Grandstand E.
-      removeLocalTriangles(object, (x,y) => x > -324 && x < -275 && y > -515 && y < -422);
+    } else if (material === 'Recinto' || material === 'wirefence_pole_d') {
+      removeLocalTriangles(object, isSpectatorFence);
+    } else if (material === 'sha_barrier_pitwall_a!0') {
+      removeLocalTriangles(object, isMainStraightOrPitLane);
     }
   });
   const model = new Group();

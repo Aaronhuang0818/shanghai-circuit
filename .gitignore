@@ -4,3 +4,4 @@ dist/
 /public/models/*.glb
 !/public/models/shanghai-2018.glb
 /backups/shanghai-2018-original.glb
+/backups/shanghai-2018-meshopt-v1.glb

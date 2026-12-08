@@ -7,6 +7,19 @@ import { grassAreas, ticketAreas, ticketPrices } from './ticket-areas.js';
 import { centerline, stands, trackAnchor } from './layout.js';
 
 const el = (id) => document.getElementById(id);
+const loadingScreen = el('loading-screen');
+const assetStatus = el('asset-status');
+const assetProgress = el('asset-progress');
+const assetPercent = el('asset-percent');
+const assetRetry = el('asset-retry');
+assetRetry.addEventListener('click', () => window.location.reload());
+
+function showLoadingError(message) {
+  assetStatus.textContent = message;
+  assetProgress.hidden = true;
+  assetPercent.hidden = true;
+  assetRetry.hidden = false;
+}
 let current = stands[0];
 let mode = 'overview';
 let selectedRow = 'middle';
@@ -127,7 +140,6 @@ function setupScene() {
   controls.maxDistance = 4500;
   controls.maxPolarAngle = Math.PI / 2.03;
   let modelReady = false;
-  let assetStatus = '正在加载场馆模型';
   const center = new THREE.Box3().setFromPoints(centerline).getCenter(new THREE.Vector3());
   // Background ground sits below the GLB's lowest circuit surfaces.
   const ground = new THREE.Mesh(new THREE.BoxGeometry(7000, 2, 7000),
@@ -406,16 +418,11 @@ function setupScene() {
     highlight();
   }
 
-  function updateWorld() {
-    el('asset-status').hidden = modelReady;
-    el('asset-status').textContent = modelReady ? '' : assetStatus;
-  }
   highlight = () => {
     seatMove.hidden = mode !== 'seat';
     freeMove.hidden = mode !== 'free';
     freeButton.setAttribute('aria-pressed', String(mode === 'free'));
     updateQuickRows();
-    updateWorld();
     for (const sign of overviewLabels) {
       sign.visible = modelReady && mode === 'overview';
       const stand = sign.userData.stand;
@@ -561,10 +568,16 @@ function setupScene() {
     renderer.render(scene,camera);
   });
   loadCircuitAsset(({loaded,total}) => {
-    if (total > 0) assetStatus = '正在加载场馆模型 · ' + Math.floor(100 * loaded / total) + '%';
-    updateWorld();
+    // A compressed HTTP response can report a total smaller than its decoded stream.
+    if (total > 0 && loaded < total) {
+      const percent = Math.floor(100 * loaded / total);
+      assetProgress.value = percent;
+      assetPercent.textContent = percent + '%';
+    } else {
+      assetProgress.removeAttribute('value');
+      assetPercent.textContent = '';
+    }
   }).then(model => {
-    modelReady = true;
     scene.add(model);
     model.updateMatrixWorld(true);
     model.traverse(object => {
@@ -580,12 +593,15 @@ function setupScene() {
     });
     freeButton.disabled = groundMeshes.length === 0;
     flightButton.disabled = false;
+    modelReady = true;
     if (mode === 'seat') enterView();
-    else updateWorld();
+    else highlight();
+    renderer.render(scene, camera);
+    loadingScreen.hidden = true;
+    canvasHost.closest('.viewer').inert = false;
   }).catch(error => {
     console.warn('Unable to load the 2018 circuit asset', error);
-    assetStatus = '场馆模型加载失败，请刷新重试';
-    updateWorld();
+    showLoadingError('场馆模型加载失败，请重新加载。');
   });
 }
 
@@ -593,9 +609,6 @@ try {
   setupScene();
 } catch (error) {
   console.error(error);
-  const message = document.createElement('p');
-  message.className = 'scene-error';
-  message.textContent = '三维场景无法启动。请启用浏览器的 WebGL 2 和硬件加速后刷新。';
-  canvasHost.replaceChildren(message);
+  showLoadingError('三维场景无法启动。请启用浏览器的 WebGL 2 和硬件加速后重试。');
   for (const id of ['overview','reset','race-toggle','flight','free-view']) el(id).disabled = true;
 }
