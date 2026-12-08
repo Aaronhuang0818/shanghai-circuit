@@ -128,8 +128,8 @@ function setupScene() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   canvasHost.append(renderer.domElement);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#aec8c2');
-  scene.fog = new THREE.Fog('#aec8c2', 4600, 6300);
+  scene.background = new THREE.Color('#b3cedc');
+  scene.fog = new THREE.Fog('#b3cedc', 4600, 6300);
   scene.add(new THREE.HemisphereLight('#f5ffff', '#394b35', 2.3));
   const sun = new THREE.DirectionalLight('#fff2d9', 2);
   sun.position.set(-400, 700, 200);
@@ -143,7 +143,7 @@ function setupScene() {
   const center = new THREE.Box3().setFromPoints(centerline).getCenter(new THREE.Vector3());
   // Background ground sits below the GLB's lowest circuit surfaces.
   const ground = new THREE.Mesh(new THREE.BoxGeometry(7000, 2, 7000),
-    new THREE.MeshStandardMaterial({ color:'#647b52', roughness:.95 }));
+    new THREE.MeshBasicMaterial({ color:'#c3cfae' }));
   ground.position.set(center.x,-9,center.z);
   scene.add(ground);
   const elevatedCurve = createElevatedTrackCurve();
@@ -158,9 +158,14 @@ function setupScene() {
     canvas.width = 128;
     canvas.height = 64;
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#18211d';
-    ctx.fillRect(0,0,128,64);
-    ctx.fillStyle = '#def989';
+    ctx.beginPath();
+    ctx.roundRect(2, 3, 124, 58, 14);
+    ctx.fillStyle = '#253b44';
+    ctx.fill();
+    ctx.strokeStyle = '#a9c2c9';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = '#f4faf9';
     ctx.font = 'bold 40px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -430,7 +435,7 @@ function setupScene() {
       const selected = stand === current;
       const scale = selected ? 1.25 : 1;
       sign.scale.set(45 * scale, 22.5 * scale, 1);
-      sign.material.color.set(selected ? '#ffffff' : '#aab4a6');
+      sign.material.color.set(selected ? '#ffffff' : '#c9dde1');
       sign.material.depthTest = false;
       sign.renderOrder = selected ? 3 : 2;
     }
